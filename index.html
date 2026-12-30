@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arman | Portfolio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#f7f7f5;color:#17191d;font-family:system-ui,-apple-system,sans-serif;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{background:#10243e;position:sticky;top:0;z-index:2}
+nav .wrap{display:flex;gap:18px;overflow-x:auto;padding-top:14px;padding-bottom:14px}
+nav a{color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+header{background:#10243e;color:#fff;padding:48px 0 56px}
+h1{font-size:clamp(42px,11vw,72px);line-height:1.05}
+header p{color:#c9d4e3;margin-top:8px}
+.btn{display:inline-block;margin-top:22px;background:#e8a317;color:#111;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600}
+section{padding-top:44px;scroll-margin-top:40px}
+h2{font-size:22px;border-bottom:3px solid #e8a317;display:inline-block;margin-bottom:18px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#fff;border:1px solid #e3e3df;border-radius:12px;padding:18px}
+ul{padding-left:20px}
+footer{margin-top:56px;padding:28px 0;background:#10243e;color:#fff}
+footer a{color:#e8a317}
+</style>
+</head>
+<body>
+<nav><div class="wrap" id="menu"></div></nav>
+<header><div class="wrap">
+  <h1 id="name"></h1>
+  <p id="headline"></p>
+  <p id="location"></p>
+  <a class="btn" href="#work">See my work</a>
+</div></header>
+<main class="wrap" id="main"></main>
+<footer><div class="wrap" id="contact"></div></footer>
+
+<script>
+// ===== EDIT ONLY THIS PART. Empty sections stay hidden. =====
+const me = {
+  name: "Arman",
+  headline: "Video Editor & Content Creator | Open to data entry, sales and advertising roles in Qatar",
+  location: "Near Biratnagar, Nepal",
+  about: "I run the YouTube channel TechWithAns29, covering AI tools and tech tips. I have a background in video editing, and I am teaching myself to build with AI.",
+  skills: ["Video editing", "Content creation for YouTube", "Using AI tools"],
+  experience: [
+    "Content creator, TechWithAns29 (YouTube)"
+  ],
+  roles: ["Data entry", "Sales (salesman)", "Product advertising and promotion videos"],
+  education: ["Completed 12th grade"],
+  languages: [],
+  // Your work links. To add more, copy one line.
+  work: [
+    {title: "YouTube channel: TechWithAns29", about: "Watch my AI tools and tech tip videos", link: "https://youtube.com/@techwithans29"},
+    {title: "Instagram Reel 1", about: "Short video sample", link: "https://www.instagram.com/reel/Dg-BDsSIjsR/"},
+    {title: "Instagram Reel 2", about: "Short video sample", link: "https://www.instagram.com/reel/DhDG14DTmNz/"}
+  ],
+  email: ""
+};
+// ===== STOP EDITING HERE =====
+
+const $ = id => document.getElementById(id);
+$("name").textContent = me.name;
+$("headline").textContent = me.headline;
+$("location").textContent = me.location;
+
+const list = a => a.length ? `<div class="card"><ul>${a.map(x => `<li>${x}</li>`).join("")}</ul></div>` : "";
+const videos = me.work.map(w => `<a class="card" href="${w.link}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><strong>&#9654; ${w.title}</strong><br>${w.about}</a>`).join("");
+
+const sections = [
+  ["about", "About", me.about ? `<div class="card">${me.about}</div>` : ""],
+  ["work", "Work", videos ? `<div class="grid">${videos}</div>` : ""],
+  ["roles", "Looking For", list(me.roles)],
+  ["skills", "Skills", list(me.skills)],
+  ["experience", "Experience", list(me.experience)],
+  ["education", "Education", list(me.education)],
+  ["languages", "Languages", list(me.languages)]
+].filter(s => s[2]);
+
+$("main").innerHTML = sections.map(([id, t, body]) => `<section id="${id}"><h2>${t}</h2>${body}</section>`).join("");
+$("menu").innerHTML = sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
+$("contact").innerHTML = me.email ? `Contact: <a href="mailto:${me.email}">${me.email}</a>` : `&copy; ${me.name}`;
+</script>
+</body>
+</html>
